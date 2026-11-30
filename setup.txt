@@ -1,0 +1,22 @@
+Prepare a RootScope review project on ARC
+
+1. Download tools/export_rootscope_review.py and place it in your own ARC
+   working directory.
+2. In your GPU session load Miniforge3 and activate your RootScope environment.
+3. Run the exporter on your original image. Replace the example paths:
+
+   python export_rootscope_review.py \
+     --tif /path/to/image.aivia.tif \
+     --out /path/to/review_output
+
+   RootScope reads PhysicalSizeX from the image. Use --um-per-px if the
+   source TIFF does not include pixel-size metadata.
+4. Download the resulting *_review.json from ARC to your computer. In the
+   editor select Open project. The corresponding integer mask and standard
+   predictions are also saved in the ARC output directory.
+5. Select a cell, apply a type, and download the annotation CSV. It records
+   the original and reviewed labels against the same mask cell_id.
+
+The exporter reruns RootScope v4 and captures the exact mask passed to its
+classifier in that run. It checks that predicted IDs match the mask.
+Project files selected in the website are read locally by the browser.

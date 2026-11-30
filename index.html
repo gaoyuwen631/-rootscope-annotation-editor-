@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inspect RootScope instance masks and review individual cell annotations.">
+<title>RootScope Annotation Editor</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="editor.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark" aria-hidden="true">◎</div><div><h1>RootScope Annotation Editor</h1><span>Root cross-section review</span></div></div>
+  <div class="actions"><button id="demo">Load demo</button><label class="button primary" for="file">Open project<input id="file" type="file" accept=".json,application/json"></label></div>
+</header>
+<main>
+  <section class="summary" aria-label="Open project">
+    <div><h2 id="sample">No project open</h2><p id="source">Open a prepared RootScope project or load the demo.</p></div>
+    <div class="metrics"><div><strong id="count">—</strong><span>Cell regions</span></div><div><strong id="edited">—</strong><span>Edited</span></div></div>
+  </section>
+  <div class="workspace">
+    <section class="image-panel" aria-labelledby="image-heading">
+      <div class="panel-head"><h2 id="image-heading">Section viewer</h2><label for="view">View <select id="view"><option value="overlay">Overlay</option><option value="raw">Raw image</option><option value="mask">Mask</option></select></label></div>
+      <div class="stage"><canvas id="canvas" aria-label="Root section. Select a cell here or use the Cell ID field."></canvas><div id="empty">Open a project to view the cross-section.</div></div>
+      <div class="image-foot"><span id="dimensions">—</span><label for="opacity">Overlay opacity <input id="opacity" type="range" min="0" max="100" value="48"></label></div>
+    </section>
+    <section class="review" aria-labelledby="review-heading">
+      <div class="panel-head"><h2 id="review-heading">Cell annotation</h2></div>
+      <form id="jump"><label for="cell">Cell ID</label><div class="row"><input id="cell" type="number" min="1" step="1" required placeholder="e.g. 37"><button>Find</button></div></form>
+      <p id="selection" class="selection">Select a cell in the image.</p>
+      <div class="field"><label for="kind">Cell type</label><select id="kind" disabled></select></div>
+      <div class="row"><button id="apply" class="primary" disabled>Apply label</button><button id="revert" disabled>Reset cell</button></div>
+      <p class="origin">Original label <span id="original">—</span></p>
+      <div class="legend"><h3>Cell types</h3><div id="legend"></div></div>
+      <button id="export" class="export" disabled>Download annotations CSV</button>
+    </section>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p class="help">Project files stay in this browser. Download the CSV before closing the page to keep your edits. <a href="setup.txt">ARC setup</a> · <a href="tools/export_rootscope_review.py" download>Download ARC exporter</a></p>
+</main>
+</body>
+</html>
